@@ -1,4 +1,8 @@
-"""랜덤 무기 룰렛 화면."""
+"""랜덤 무기 룰렛 화면.
+
+수정 영향: 버튼과 콤보박스 이벤트를 담당한다. 공정성·필터 규칙은
+services/roulette_service.py에 두고 이 화면에서는 입력과 결과 표시만 변경한다.
+"""
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QComboBox, QFormLayout, QGroupBox, QLabel, QMessageBox, QPushButton, QVBoxLayout, QHBoxLayout, QWidget

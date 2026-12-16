@@ -1,4 +1,8 @@
-"""무기 도메인 모델."""
+"""무기 도메인 모델.
+
+수정 영향: 필드명은 weapons.json의 키와 연결되므로 필드를 바꿀 때
+from_dict/to_dict와 무기 관리 UI를 함께 확인한다.
+"""
 
 from dataclasses import dataclass, asdict
 from typing import Any

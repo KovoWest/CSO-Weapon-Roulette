@@ -1,10 +1,17 @@
-"""메인 윈도우와 사이드바 화면 전환."""
+"""메인 윈도우와 사이드바 화면 전환.
+
+수정 영향: 사이드바 메뉴 순서와 QStackedWidget 페이지 순서는 반드시 같아야
+한다. 메뉴를 추가하거나 순서를 바꾸면 _add_pages의 페이지도 함께 조정한다.
+"""
 
 from PySide6.QtCore import QEasingCurve, QPropertyAnimation
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QMainWindow, QStackedWidget, QVBoxLayout, QWidget
 
 from services.data_store import DataStore
+from ui.history import HistoryPage
+from ui.participant_manager import ParticipantManagerPage
 from ui.roulette import RoulettePage
+from ui.weapon_manager import WeaponManagerPage
 
 
 class PlaceholderPage(QWidget):
@@ -61,19 +68,23 @@ class MainWindow(QMainWindow):
 
     def _add_pages(self) -> None:
         self.pages.addWidget(PlaceholderPage("대시보드", "이벤트 운영 현황과 최근 추첨 기록을 한눈에 확인하는 공간입니다. 핵심 룰렛 기능부터 안정적으로 확장합니다."))
-        self.pages.addWidget(RoulettePage(self.store))
-        descriptions = {
-            "이벤트 관리": "이벤트 이름, 게임 모드, 라운드, 허용/금지 무기와 진행 상태를 관리하는 화면입니다.",
-            "참여자 관리": "참여자를 등록하고 이벤트 결과를 내보내는 화면입니다.",
-            "무기 도감": "등록된 무기 데이터를 검색하고 확인하는 화면입니다.",
-            "무기 데이터 관리": "JSON 기반 무기 추가·수정·삭제 기능이 제공될 예정입니다.",
-            "커스텀 룰 설정": "재추첨, 중복 허용, 라운드별 변경 등 확장 규칙을 설정하는 화면입니다.",
-            "추첨 기록": "SQLite에 저장된 추첨 이력을 조회하고 내보내는 화면입니다.",
-            "환경 설정": "효과음, 애니메이션, 항상 위, 미니 모드 및 백업 설정 화면입니다.",
-            "프로그램 정보": "CSO Weapon Roulette v0.1.0-alpha\n비공식 팬 제작 프로그램이며 게임 클라이언트에 접근하지 않습니다.",
-        }
-        for name in list(descriptions):
-            self.pages.addWidget(PlaceholderPage(name, descriptions[name]))
+        # 이 객체를 보관해 무기 관리 화면에서 저장한 데이터를 룰렛에 즉시 반영한다.
+        self.roulette_page = RoulettePage(self.store)
+        self.pages.addWidget(self.roulette_page)
+        self.pages.addWidget(PlaceholderPage("이벤트 관리", "이벤트 이름, 게임 모드, 라운드, 허용/금지 무기와 진행 상태를 관리하는 화면입니다."))
+        self.pages.addWidget(ParticipantManagerPage(self.store))
+        self.pages.addWidget(PlaceholderPage("무기 도감", "등록된 무기 데이터를 검색하고 확인하는 화면입니다."))
+        self.pages.addWidget(WeaponManagerPage(self.store, self.refresh_weapons))
+        self.pages.addWidget(PlaceholderPage("커스텀 룰 설정", "재추첨, 중복 허용, 라운드별 변경 등 확장 규칙을 설정하는 화면입니다."))
+        self.pages.addWidget(HistoryPage(self.store))
+        self.pages.addWidget(PlaceholderPage("환경 설정", "효과음, 애니메이션, 항상 위, 미니 모드 및 백업 설정 화면입니다."))
+        self.pages.addWidget(PlaceholderPage("프로그램 정보", "CSO Weapon Roulette v0.1.0-alpha\n비공식 팬 제작 프로그램이며 게임 클라이언트에 접근하지 않습니다."))
+
+    def refresh_weapons(self) -> None:
+        """무기 JSON 변경을 현재 룰렛 페이지에 반영한다."""
+        self.roulette_page.weapons = self.store.load_weapons()
+        self.roulette_page.grade.clear()
+        self.roulette_page.grade.addItems(["전체"] + sorted({w.grade for w in self.roulette_page.weapons}))
 
     def _change_page(self, index: int) -> None:
         self.pages.setCurrentIndex(index)
