@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sample-rifle",
+    "name": "샘플 소총 A",
+    "category": "주무기",
+    "grade": "테스트",
+    "image_path": "",
+    "weight": 1.0,
+    "enabled": true,
+    "note": "실제 게임 정보가 아닌 개발용 샘플"
+  },
+  {
+    "id": "sample-pistol",
+    "name": "샘플 권총 B",
+    "category": "보조무기",
+    "grade": "테스트",
+    "image_path": "",
+    "weight": 1.0,
+    "enabled": true,
+    "note": "실제 게임 정보가 아닌 개발용 샘플"
+  },
+  {
+    "id": "sample-melee",
+    "name": "샘플 근접무기 C",
+    "category": "근접무기",
+    "grade": "테스트",
+    "image_path": "",
+    "weight": 1.0,
+    "enabled": true,
+    "note": "실제 게임 정보가 아닌 개발용 샘플"
+  }
+]
