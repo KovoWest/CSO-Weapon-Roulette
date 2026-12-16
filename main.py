@@ -8,6 +8,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication
 
+from services.local_session import LocalSession
 from ui.main_window import MainWindow
 
 
@@ -15,7 +16,8 @@ def main() -> int:
     app = QApplication(sys.argv)
     app.setApplicationName("CSO Weapon Roulette")
     app.setApplicationVersion("0.1.0-alpha")
-    window = MainWindow()
+    # 네트워크 연결 없이 현재 PC에서 한 명의 운영자만 사용하는 세션이다.
+    window = MainWindow(session=LocalSession.create())
     window.show()
     return app.exec()
 

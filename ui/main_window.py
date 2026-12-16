@@ -8,6 +8,7 @@ from PySide6.QtCore import QEasingCurve, QPropertyAnimation
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QMainWindow, QStackedWidget, QVBoxLayout, QWidget
 
 from services.data_store import DataStore
+from services.local_session import LocalSession
 from ui.history import HistoryPage
 from ui.participant_manager import ParticipantManagerPage
 from ui.roulette import RoulettePage
@@ -30,10 +31,12 @@ class PlaceholderPage(QWidget):
 
 
 class MainWindow(QMainWindow):
-    def __init__(self) -> None:
+    def __init__(self, session: LocalSession | None = None) -> None:
         super().__init__()
         self.setWindowTitle("CSO Weapon Roulette  •  v0.1.0-alpha")
         self.resize(1180, 760)
+        # MainWindow는 전달받은 로컬 세션을 보관하지만 외부 서버와 통신하지 않는다.
+        self.session = session or LocalSession.create()
         self.store = DataStore()
         self.pages = QStackedWidget()
         self.sidebar = QListWidget()
@@ -51,8 +54,12 @@ class MainWindow(QMainWindow):
         brand.setObjectName("brand")
         version = QLabel("UNOFFICIAL FAN PROJECT  ·  v0.1.0-alpha")
         version.setObjectName("version")
+        privacy = QLabel(self.session.banner_text)
+        privacy.setObjectName("privacyBanner")
+        privacy.setWordWrap(True)
         side_layout.addWidget(brand)
         side_layout.addWidget(version)
+        side_layout.addWidget(privacy)
         side_layout.addSpacing(24)
         menu = ["대시보드", "랜덤 무기 룰렛", "이벤트 관리", "참여자 관리", "무기 도감", "무기 데이터 관리", "커스텀 룰 설정", "추첨 기록", "환경 설정", "프로그램 정보"]
         for name in menu:
@@ -102,6 +109,7 @@ class MainWindow(QMainWindow):
         #sidebar { background: #0b0d0f; border-right: 1px solid #292d31; min-width: 245px; max-width: 245px; }
         #brand { color: #e53935; font-size: 21px; font-weight: bold; letter-spacing: 2px; }
         #version, #muted { color: #7f888f; font-size: 11px; }
+        #privacyBanner { color: #ef9a9a; background: #291416; border: 1px solid #5d2528; border-radius: 4px; padding: 8px; font-size: 10px; }
         QListWidget { background: transparent; border: none; outline: none; padding: 6px; }
         QListWidget::item { padding: 14px 16px; color: #99a1a7; border-radius: 5px; }
         QListWidget::item:hover { background: #1b2024; color: #fff; }

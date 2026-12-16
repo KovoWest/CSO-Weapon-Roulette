@@ -20,7 +20,7 @@ class RoulettePage(QWidget):
         self.used: set[str] = set()
         self.result = QLabel("READY")
         self.result.setObjectName("rouletteResult")
-        self.status = QLabel("추첨 조건을 선택하고 START DRAW를 눌러 주세요.")
+        self.status = QLabel("추첨 조건을 선택하고 START DRAW를 눌러 주세요. 결과는 이 PC의 현재 사용자에게만 표시됩니다.")
         self.category = QComboBox()
         self.grade = QComboBox()
         self._build_ui()

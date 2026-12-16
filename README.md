@@ -12,6 +12,7 @@
 - 개발용 샘플 데이터 3종 (실제 게임 정보로 간주하지 않음)
 - 무기 JSON 저장 및 SQLite 추첨 이력 저장
 - Windows AppData 사용자 데이터 경로 사용
+- 로컬 단독 운영 세션: 네트워크·서버·공유 기능 없이 현재 PC의 한 사용자 화면에만 결과 표시
 - 기본 서비스 단위 테스트
 
 ## 실행
@@ -30,6 +31,16 @@ python main.py
 ```powershell
 python -m pytest
 ```
+
+## Windows EXE 빌드
+
+소스 코드를 수정한 뒤 아래 명령을 실행하면 최신 코드가 다시 패키징됩니다.
+
+```powershell
+.\scripts\build_exe.ps1
+```
+
+생성 위치는 `dist\CSOWeaponRoulette.exe`입니다. EXE는 자동으로 소스 변경을 감지하지 않으므로, 코드를 수정할 때마다 위 빌드 명령을 다시 실행해야 합니다. 이 과정을 고정하기 위해 빌드 진입점과 옵션을 [scripts/build_exe.ps1](./scripts/build_exe.ps1)에 한 곳으로 모았습니다.
 
 사용자 데이터는 `%APPDATA%\CSO Weapon Roulette`에 저장됩니다. 현재 버전의 샘플 무기 정보는 개발 검증용이며 실제 무기명/등급을 임의로 확정하지 않습니다.
 
